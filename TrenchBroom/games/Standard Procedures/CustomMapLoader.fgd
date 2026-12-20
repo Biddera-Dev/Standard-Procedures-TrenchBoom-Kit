@@ -1,0 +1,84 @@
+// Custom Map Loader entities for Standard Procedures.
+// Loaded alongside StandardProcedures.fgd (the game's own props and brush entities, unchanged).
+// Read by mods/CustomMapLoader/map_level_builder.gd when a .map map loads.
+// Names follow the game's own nodes and scenes (levels/level.tscn, levels/mechanics/*.tscn).
+// Scale: 64 units = 1 metre. A player is about 115 units tall.
+// Old SP Map Loader names (sp_bandit_spawn, ...) still work in maps, but use these.
+// Only the game's own resources are used. For custom content, export a .pck map instead.
+
+// ------------------------------------------------------------------ base classes
+
+@BaseClass = Facing
+[
+	angle(integer) : "Facing (yaw)" : 0 : "Direction in degrees. Faces the way the arrow points."
+]
+
+@BaseClass = Aim
+[
+	angles(string) : "Aim (pitch yaw roll)" : "0 0 0" : "Degrees. Positive pitch looks down."
+]
+
+@BaseClass model({"path": "map_prod/entities/props/reference_man_size.glb", "scale": 64 }) size(-16 -16 0, 16 16 115) base(Facing) = Spawnpoint []
+
+// ------------------------------------------------------------------ spawnpoints (levels/mechanics/spawnpoint.tscn)
+
+@PointClass base(Spawnpoint) color(51 171 121) = bandit_spawnpoint : "A bandit team spawnpoint. Place 4-8. If there are none, police spawnpoints are used for both teams." []
+
+@PointClass base(Spawnpoint) color(107 46 158) = police_spawnpoint : "A police team spawnpoint. Place 4-8. If there are none, bandit spawnpoints are used for both teams." []
+
+@PointClass base(Spawnpoint) color(204 204 204) = random_spawnpoint : "A spawnpoint for modes without teams. If there are none, every team spawnpoint is used." []
+
+// ------------------------------------------------------------------ objectives (Level.hostage_spawnpoint etc.)
+
+@PointClass base(Spawnpoint) color(230 160 40) = hostage_spawnpoint : "Where the hostage appears. Place several to pick a random one every round." []
+
+@PointClass base(Facing) size(-16 -16 0, 16 16 32) color(230 200 40) = duffel_spawnpoint : "Where the cash duffel bag appears. Place several to pick a random one every round." []
+
+@PointClass base(Facing) size(-8 -8 0, 8 8 8) color(230 200 40) = wallet_spawnpoint : "Where the wallet appears. Only the first one is used." []
+
+@PointClass base(Facing) size(-32 -32 0, 32 32 16) color(230 120 40) = hostage_depot : "The hostage drop-off. Only the first one is used." []
+
+@PointClass base(Facing) size(-32 -32 0, 32 32 16) color(230 200 40) = duffel_depot : "The cash drop-off. Only the first one is used." []
+
+@PointClass base(Facing) size(-8 -8 0, 8 8 16) color(200 60 60) = capture_point : "A VIP mode phone. VIP is only offered with 6+ phones, 2+ of them usable as spawns."
+[
+	use_as_spawn(choices) : "Use as spawn" : 1 : "Whether teams can spawn at this phone in VIP mode." =
+	[
+		1 : "Yes"
+		0 : "No"
+	]
+]
+
+// ------------------------------------------------------------------ cameras
+
+@PointClass base(Aim) size(-8 -8 -8, 8 8 8) color(120 180 255) = level_camera : "The overview camera, shown while waiting or spectating. Only the first one is used." []
+
+@PointClass base(Aim) size(-8 -8 -8, 8 8 8) color(120 180 255) = security_camera : "A security camera players can view in game."
+[
+	camera_name(string) : "Camera name" : "" : "Like the game's own: office_1, street_2... Defaults to camera_1, camera_2..."
+]
+
+// ------------------------------------------------------------------ lights and sound
+
+@PointClass size(-8 -8 -8, 8 8 8) color(255 242 208) = light : "A lamp (OmniLight3D)."
+[
+	color(color255) : "Colour" : "255 242 208"
+	energy(float) : "Brightness" : "1.5"
+	distance(float) : "Range (metres)" : "6"
+	shadows(choices) : "Casts shadows" : 0 : "Looks better but costs performance; use sparingly." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass size(-8 -8 -8, 8 8 8) color(100 200 100) = ambient_sound : "A looping 3D sound (AudioStreamPlayer3D)."
+[
+	sound(string) : "Sound (res:// path)" : "" : "A sound from the game, e.g. res://assets/audio/ambience/ambient_night_city.ogg"
+	volume(float) : "Volume (dB)" : "-12"
+	distance(float) : "Audible distance (metres)" : "30"
+]
+
+// ------------------------------------------------------------------ brush entities
+
+@SolidClass color(204 204 204) = func_tdm_barrier : "A func_setup_barrier that only exists in Team Deathmatch. Use func_setup_barrier for every mode." []

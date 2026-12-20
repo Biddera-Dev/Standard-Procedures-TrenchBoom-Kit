@@ -1,0 +1,1239 @@
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = Phong
+[
+	_phong(choices) : "Phong shading" : 0 = 
+	[
+		0 : "Disabled"
+		1 : "Smooth shading"
+	]
+	_phong_angle(float) : "Phong smoothing angle" : "89.0"
+]
+
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = VertexMergeDistance
+[
+	_vertex_merge_distance(float) : "Adjustable value to snap vertices to on map build. This can reduce instances of seams between polygons." : "0.03125"
+]
+
+@BaseClass size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) color(204 204 204) = CullInteriorFaces
+[
+	_cull_interior_faces(choices) : "If true, cull interior faces with matching vertices or faces that are flush within a larger face. Note: This has a performance impact that scales with how many brushes are in the brush entity." : 0 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@SolidClass color(204 204 204) base(VertexMergeDistance, CullInteriorFaces) = worldspawn : "Default static world geometry. Builds a StaticBody3D with a single MeshInstance3D and a single convex CollisionShape3D shape." []
+
+@SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_geo : "Static collidable geometry. Builds a StaticBody3D with a MeshInstance3D, a single concave CollisionShape3D, and an OccluderInstance3D." []
+
+@SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_detail : "Static collidable geometry. Builds a StaticBody3D with a MeshInstance3D and a single concave CollisionShape3D. Does not occlude other VisualInstance3D nodes." []
+
+@SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_detail_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D. Does not occlude other VisualInstance3D nodes." []
+
+@SolidClass color(204 204 204) base(Phong, VertexMergeDistance, CullInteriorFaces) = func_illusionary : "Static geometry with no collision. Builds a Node3D with a MeshInstance3D and an Occluder3D to aid in render culling of other VisualInstance3D nodes." []
+@SolidClass color(204 204 204) = func_glass : "func_glass" 
+[
+	base_health(integer) : "" : 4
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/reference_man_size.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = reference_man_size : "reference_man_size" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_outlet_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_outlet_1 : "A wall outlet." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_outlet_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_outlet_2 : "A wall outlet." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_lightswitch_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_lightswitch_2 : "A light switch." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_wall_vent_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_wall_vent_1 : "A wall vent." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/generic_water_machine_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_water_machine_1 : "An old carbonated water machine." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_lamp_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_lamp_1 : "A flourescent ceiling lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_lamp_1_off : "A lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_small_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_small_1 : "A window for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_large_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_large_1 : "A window for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_pipe_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_pipe_1 : "A pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_pipe_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_pipe_2 : "A pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_pipe_valve_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_pipe_valve_1 : "A valve for a pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_blinds_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_blinds_1 : "Window blinds." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_blinds_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_blinds_2 : "Window blinds." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_blinds_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_blinds_4 : "Window blinds." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_blinds_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_blinds_5 : "Window blinds." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_blinds_6.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_blinds_6 : "Window blinds." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_blinds_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_blinds_3 : "Window blinds." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_pipe_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_pipe_3 : "A pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_pipe_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_pipe_4 : "A pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_doorframe_large_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_doorframe_large_1 : "A large doorframe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_door_large_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_door_large_1 : "A large door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_door_large_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_door_large_2 : "A large door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_doorframe_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_doorframe_1 : "A doorframe. Maybe a door could fit in it..." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_door_fake_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_door_fake_1 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_debris_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_debris_1 : "Paper debris." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_debris_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_debris_2 : "Paper debris." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_wall_clock_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_wall_clock_1 : "A working clock." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_timecard_holder_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_timecard_holder_1 : "A wall-mounted holder for timecards." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_drawer_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_drawer_1 : "A small little drawer for things." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_table_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_table_1 : "A round table." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_desk_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_desk_1 : "An office desk." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_cabinet_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_cabinet_1 : "An office cabinet." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_cabinet_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_cabinet_2 : "An office cabinet." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_cabinet_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_cabinet_3 : "An office cabinet." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_radiator_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_radiator_1 : "A radiator." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_exit_sign_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_exit_sign_1 : "A glowing exit sign." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_exit_sign_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_exit_sign_2 : "A glowing exit sign." []
+
+@SolidClass color(204 204 204) = func_setup_barrier : "func_setup_barrier" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_acunit_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_acunit_1 : "An AC unit." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_acunit_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_acunit_2 : "An AC unit." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_acunit_wires_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_acunit_wires_1 : "The wires for an AC unit." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_lamp_1_off : "An exterior lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_stairrailing_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_stairrailing_1 : "An exterior stair railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_window_large_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_window_large_1 : "An exterior window frame." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_curtains_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_curtains_1 : "Window curtains, or blinds, I don't know." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_lamp_1_on.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_lamp_1_on : "An exterior lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_window_guard_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_window_guard_1 : "A window barrier guard thing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_sign_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_sign_1 : "A sign for a business." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_railing_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_railing_1 : "An exterior railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_sign_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_sign_3 : "A sign for a business." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_sign_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_sign_4 : "A sign for a business." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_sign_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_sign_5 : "A sign for a business." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_stairrailing_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_stairrailing_2 : "An exterior stair railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_stairrailing_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_stairrailing_3 : "An exterior stair railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_electricalbox_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_electricalbox_1 : "An electrical conduit box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_electricalpipe_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_electricalpipe_1 : "An electrical conduit pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/foliage_tree_large_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = foliage_tree_large_1 : "A large tree." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/foliage_small_shrub_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = foliage_small_shrub_1 : "A small shrub." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/foliage_small_shrub_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = foliage_small_shrub_2 : "A small shrub." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_stairwell_bars_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_stairwell_bars_1 : "Bars for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_stairwell_railing_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_stairwell_railing_1 : "Railing for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_railing_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_railing_2 : "An exterior railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_barrier_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_barrier_1 : "A barrier for vehicles." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/car_vaz1111.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = car_vaz1111 : "The VAZ 1111, or 'Oka.'" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/car_vaz2106.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = car_vaz2106 : "The VAZ 2106, or 'Zhiguli.'" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_barrier_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_barrier_1 : "A window barrier for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_small_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_small_2 : "A window for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_stairrailing_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_stairrailing_4 : "An exterior stair railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_stairrailing_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_stairrailing_5 : "An exterior stair railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_debris_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_debris_3 : "Gravel/rock debris." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_debris_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_debris_4 : "Gravel/rock debris." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_railing_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_railing_3 : "An exterior railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_railing_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_railing_4 : "An exterior railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_lamp_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_lamp_1 : "A street lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_lamp_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_lamp_2 : "A street lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_lamp_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_lamp_3 : "A street lamp." []
+
+@SolidClass color(204 204 204) = func_grass_spawner : "func_grass_spawner" 
+[
+	color(color255) : "" : "255 255 255"
+	instance_count(integer) : "" : 128
+	maximum_size(float) : "" : "1.0"
+	minimum_size(float) : "" : "1.0"
+	vertical_offset(float) : "" : "0.5"
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_manhole_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_manhole_1 : "A metal portal to the sewer system." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_manhole_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_manhole_2 : "A metal portal to the sewer system." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_trash_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_trash_1 : "Cigarette butts." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/car_vaz2105.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = car_vaz2105 : "The VAZ 2105." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/car_vaz2105_police.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = car_vaz2105_police : "The VAZ 2105, police version." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/foliage_tree_small_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = foliage_tree_small_1 : "A small tree." []
+
+@SolidClass color(204 204 204) = func_level_barrier : "func_level_barrier" []
+
+@SolidClass color(204 204 204) = func_human_barrier : "func_human_barrier" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/car_vaz2109.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = car_vaz2109 : "The VAZ 2109." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/car_vaz21099.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = car_vaz21099 : "The VAZ 21099." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_entrance_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_entrance_1 : "An entrance with windows." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_entrance_door_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_entrance_door_1 : "An entrance door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_blinds_7.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_blinds_7 : "Window blinds." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_large_1_broken.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_large_1_broken : "Someone broke this window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_large_1_broken_piece.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_large_1_broken_piece : "Someone broke this window's piece." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_store_door_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_store_door_1 : "A store entrance." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_store_windows_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_store_windows_1 : "Store window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_store_windows_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_store_windows_2 : "Store window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_sign_6.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_sign_6 : "A sign for a business." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_entrance_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_entrance_2 : "An entrance doorframe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_entrance_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_entrance_3 : "An entrance door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_entrance_door_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_entrance_door_2 : "An entrance door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_entrance_door_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_entrance_door_3 : "An entrance door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_minifridge_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_minifridge_1 : "A minifridge." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_corkboard_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_corkboard_1 : "An office corkboard." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_sign_3_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_sign_3_alt : "A sign for a business." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_double_doors_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_double_doors_1 : "Large double doors." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_copier_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_copier_1 : "A photo copier machine." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_copypaper_stack_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_copypaper_stack_1 : "A stack of copy paper boxes." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_information_board_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_information_board_1 : "An information board for listings and such." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_large_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_large_3 : "A window for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_large_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_large_4 : "A window for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_curtains_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_curtains_3 : "Window curtains, or blinds, I don't know." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_store_windows_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_store_windows_3 : "Store window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_billboard_border_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_billboard_border_1 : "Billboard border." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_billboard_border_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_billboard_border_2 : "Billboard border." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_billboard_lamp.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_billboard_lamp : "A lamp to light up a billboard." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_sign_backing.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_sign_backing : "The scaffolding for a sign." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_parking_barrier.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_parking_barrier : "A parking barrier for parking lots." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kiosk_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kiosk_1 : "A street vendor kiosk." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kiosk_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kiosk_2 : "A street vendor kiosk." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kiosk_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kiosk_3 : "A street vendor kiosk." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_tram_utility_line_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_tram_utility_line_1 : "A utility pole for a tram line." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_tram_utility_line_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_tram_utility_line_2 : "A utility pole for a tram line." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_1 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_2 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_detailing_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_detailing_1 : "Facade detailing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_gutter_12m.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_gutter_12m : "Gutter." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_1_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_1_guard : "Protective guard for a window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_door_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_door_1 : "Facade door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_awning_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_awning_1 : "Awning for a building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_doors_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_doors_1 : "Facade doors." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_1_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_1_alt : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_gutter_11m.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_gutter_11m : "Gutter." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_3 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_4 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_5 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_6.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_6 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_gutter_16m.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_gutter_16m : "Gutter." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_7.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_7 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_8.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_8 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_7_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_7_guard : "Protective guard for a window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_5_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_5_alt : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_door_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_door_2 : "Facade door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_stairwell_railing_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_stairwell_railing_1 : "A hand rail for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_stairwell_railing_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_stairwell_railing_2 : "A hand rail for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_stairwell_railing_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_stairwell_railing_3 : "A hand rail for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_side_scaffolding_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_side_scaffolding_1 : "Construction scaffolding." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_planks_stack.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_planks_stack : "Construction materials." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_construction_barrier_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_construction_barrier_1 : "Construction barrier." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_door_fake_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_door_fake_3 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_lamp_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_lamp_2 : "A flourescent ceiling lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_lamp_2_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_lamp_2_off : "A lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/generic_pallet_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pallet_1 : "Wooden pallet." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/generic_pallet_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pallet_2 : "Wooden pallet." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/generic_tin_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_tin_1 : "Tin barrel." 
+[
+]
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_connector.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_connector : "A pipe segment." []
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_curve_90.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_curve_90 : "A pipe segment." []
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_long.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_long : "A pipe segment." []
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_med.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_med : "A pipe segment." []
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_short.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_short : "A pipe segment." []
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_valve_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_valve_1 : "A pipe valve." []
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_valve_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_valve_2 : "A pipe valve." []
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_joint_t.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_joint_t : "A pipe segment." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_firehose_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_firehose_1 : "Firehose box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_doors_fake_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_doors_fake_1 : "Fake doors." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_stair_cage_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_stair_cage_1 : "Cage for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_fence_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_fence_1 : "An exterior fence." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_police_barrier_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_police_barrier_1 : "Police barrier." []
+
+@PointClass angles() color(204 204 204) model({"path": "map_prod/entities/props/generic_pipe1_curve_45.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = generic_pipe1_curve_45 : "A pipe segment." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_interior_bars_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_interior_bars_1 : "Bars for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_interior_bars_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_interior_bars_2 : "Bars for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_shelf_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_shelf_1 : "A shelf for storing things." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_door_fake_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_door_fake_2 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_windowframe_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_windowframe_1 : "A window frame." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_door_fake_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_door_fake_4 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_magazine_stand.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_magazine_stand : "A magazine stand." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_fake_door_large_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_fake_door_large_1 : "Fake doors." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_lamp_destructible_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_lamp_destructible_1 : "A drop ceiling lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_lamp_1_off : "A drop ceiling lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_bulb_light_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_bulb_light_1 : "A light bulb." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_doorframe_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_doorframe_1 : "A doorframe." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_grate_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_grate_1 : "The Grates of Hell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_basement_door_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_basement_door_1 : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_door_fake_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_door_fake_1 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_basement_awning_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_basement_awning_1 : "Awning for a basement." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/wood_debris_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = wood_debris_1 : "Wooden debris." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/wood_debris_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = wood_debris_2 : "Wooden debris." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/wood_debris_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = wood_debris_3 : "Wooden debris." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_fence_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_fence_1 : "A street fence." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_bulb_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_bulb_off : "A light bulb." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_dumpster_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_dumpster_1 : "A dumpster." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_dumpster_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_dumpster_2 : "A dumpster." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_trashbag_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_trashbag_1 : "Trash bag." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_trashbag_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_trashbag_2 : "Trash bag." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_trashbag_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_trashbag_3 : "Trash bag." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_fake_door_large_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_fake_door_large_2 : "Fake doors." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_3_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_3_alt : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_gutter_13m.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_gutter_13m : "Gutter." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_5_alt_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_5_alt_2 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_6_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_6_alt : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_7_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_7_alt : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_gate_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_gate_1 : "Gate door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_3_alt_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_3_alt_2 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_3_alt_2_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_3_alt_2_guard : "Protective guard for a window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_door_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_door_3 : "Facade door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_gutter_11m_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_gutter_11m_alt : "Gutter." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_3_alt_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_3_alt_3 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_door_6.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_door_6 : "Facade door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_balcony_railing..glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_balcony_railing. : "Don't fall." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_gutter_16m_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_gutter_16m_alt : "Gutter." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_awning_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_awning_2 : "Awning for a building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_doors_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_doors_5 : "Facade door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_door_7.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_door_7 : "Facade door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_4_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_4_guard : "Protective guard for a window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_8_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_8_guard : "Protective guard for a window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_post_sign.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_post_sign : "A sign for a post office." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_postbox.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_postbox : "Postbox." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_exterior_entrance_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_exterior_entrance_1 : "Exterior entrance." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_bulb_2_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_bulb_2_off : "A light bulb." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_bulb_light_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_bulb_light_2 : "A light bulb." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_bulb_light_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_bulb_light_3 : "A light bulb." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_bulb_3_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_bulb_3_off : "A light bulb." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_1_alt_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_1_alt_2 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_1_alt_2_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_1_alt_2_2 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_1_alt_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_1_alt_3 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_door_8.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_door_8 : "Facade door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_door_8_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_door_8_alt : "Facade door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_facade_gate_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_facade_gate_2 : "Gate door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_1_alt_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_1_alt_4 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_5_alt_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_5_alt_3 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_scaffolding_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_scaffolding_1 : "Construction scaffolding." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_doorframe_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_doorframe_2 : "A doorframe." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_door_fake_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_door_fake_4 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_mailboxes_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_mailboxes_1 : "Mailboxes." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_mailboxes_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_mailboxes_2 : "Mailboxes." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_bulb_light_1_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_bulb_light_1_alt : "A light bulb." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_stairwell_railing_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_stairwell_railing_4 : "A hand rail for the stairwell." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_chimney_block.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_chimney_block : "Chimney gate." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_door_fake_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_door_fake_5 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_house_lamp_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_house_lamp_1 : "A house lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_house_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_house_lamp_1_off : "A house lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kitchen_curtains.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kitchen_curtains : "Kitchen curtains." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_doorframe_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_doorframe_3 : "A doorframe." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_doorframe_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_doorframe_4 : "A doorframe." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_apartment_door_fake_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_apartment_door_fake_1 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_apartment_door_fake_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_apartment_door_fake_2 : "A fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_apartment_pipe_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_apartment_pipe_1 : "Pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_stairs_guard_post_office.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_stairs_guard_post_office : "Don't fall off the stairs." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_box_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_box_1 : "Cardboard box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_box_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_box_2 : "Cardboard box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_box_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_box_3 : "Cardboard box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_box_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_box_4 : "Cardboard box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_chimney_port.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_chimney_port : "Chimney port." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_coatrack_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_coatrack_1 : "Coat rack." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_coatrack_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_coatrack_2 : "Coat rack." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_apartment_pipe_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_apartment_pipe_2 : "Pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kitchen_stove_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kitchen_stove_1 : "Kitchen stove." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kitchen_cabinet_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kitchen_cabinet_1 : "Kitchen cabinet." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kitchen_sink_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kitchen_sink_1 : "Kitchen sink." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kitchen_cabinet_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kitchen_cabinet_2 : "Kitchen cabinet." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kitchen_fridge_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kitchen_fridge_1 : "Fridge." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_6_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_6_guard : "Protective guard for a window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_sink_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_sink_1 : "Kitchen sink." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_kitchen_stove_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_kitchen_stove_2 : "Kitchen stove." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_doorframe_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_doorframe_5 : "A doorframe." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_mailboxes_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_mailboxes_3 : "Mailboxes." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_pharmacy_sign.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_pharmacy_sign : "A sign for a pharmacy" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_gutter_15m.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_gutter_15m : "Gutter." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_9.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_9 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_9_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_9_alt : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_barricade_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_barricade_1 : "Concrete barricade." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_garbage_chute.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_garbage_chute : "Trash chute." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_desk_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_desk_1 : "Desk." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_desk_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_desk_2 : "Desk." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_wood_cabinet_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_wood_cabinet_1 : "Cabinet." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_timecard_holder_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_timecard_holder_1 : "A wall-mounted holder for timecards." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_pole_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_pole_1 : "A pole." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_pole_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_pole_2 : "A pole." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_wall_cabinets_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_wall_cabinets_1 : "Wall cabinets." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_postal_sign_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_postal_sign_2 : "A postal sign." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_1 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_2 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_facade_awning_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_facade_awning_1 : "An awning." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_4 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_guard_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_guard_1 : "An awning." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_guard_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_guard_2 : "An awning." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_guard_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_guard_3 : "An awning." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_5 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_guard_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_guard_4 : "An awning." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_fence_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_fence_1 : "Fence." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_6.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_6 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_7.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_7 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_doorframe_6.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_doorframe_6 : "A doorframe." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_8.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_8 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_9.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_9 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_9_overhead.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_9_overhead : "A brick thing, I don't know. An arch." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_door_fake_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_door_fake_3 : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_10.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_10 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_wall.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_wall : "A concrete wall." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_wall_block.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_wall_block : "The base of a concrete wall." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_wall_cut.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_wall_cut : "A concrete wall." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_11.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_11 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_gutter_15m.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_gutter_15m : "A gutter for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_industrial_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_industrial_lamp_1_off : "An exterior lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_industrial_lamp_2_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_industrial_lamp_2_off : "A cage lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_fake_gate_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_fake_gate_1 : "Factory gate." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_girder_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_girder_1 : "A girder to hold a catwalk." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_catwalk_railing_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_catwalk_railing_1 : "Catwalk railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_catwalk_railing_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_catwalk_railing_2 : "Catwalk railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_8_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_8_alt : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_12.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_12 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_fake_gate_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_fake_gate_2 : "Factory gate." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_13.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_13 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_guard_13.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_guard_13 : "An awning." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_fake_gate_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_fake_gate_3 : "Gate door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_14.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_14 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_fake_gate_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_fake_gate_4 : "Gate door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_fake_gate_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_fake_gate_5 : "Gate door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_door_fake_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_door_fake_4 : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_guard_1_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_guard_1_alt : "A window guard." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_industrial_lamp_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_industrial_lamp_2 : "A cage lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_industrial_lamp_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_industrial_lamp_1 : "An exterior lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_substation_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_substation_1 : "Electrical substation box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_substation_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_substation_2 : "Electrical substation box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_substation_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_substation_3 : "Electrical substation box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_pipe_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_pipe_1 : "Pipe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_pipe_bracket.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_pipe_bracket : "Pipe bracket." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_1 : "Electrical box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_2 : "Electrical box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_3 : "Electrical box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_4 : "Electrical box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_5 : "Electrical box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_wire_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_wire_1 : "Electrical wiring." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_wire_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_wire_2 : "Electrical wiring." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_wire_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_wire_3 : "Electrical wiring." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_wire_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_wire_4 : "Electrical wiring." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_wire_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_wire_5 : "Electrical wiring." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_elebox_6.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_elebox_6 : "Electrical box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_catwalk_railing_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_catwalk_railing_3 : "Catwalk railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_industrial_lamp_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_industrial_lamp_4 : "An interior lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_industrial_lamp_4_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_industrial_lamp_4_off : "An interior lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_guard_8.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_guard_8 : "A window guard." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_crate_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_crate_1 : "Crate." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_crate_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_crate_2 : "Crate." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_crate_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_crate_3 : "Crate." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_crate_stack.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_crate_stack : "Crates." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_radiator_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_radiator_1 : "Radiator." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_door_fake_6.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_door_fake_6 : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_door_fake_7.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_door_fake_7 : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_doorframe_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_doorframe_1 : "Doorframe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_railing_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_railing_2 : "Railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_15.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_15 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_interior_lamp_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_interior_lamp_1 : "A lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_interior_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_interior_lamp_1_off : "A lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_3 : "A window for a factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_window_guard_3_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_window_guard_3_alt : "A window guard." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_sink_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_sink_1 : "A factory sink." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_sink_pipes_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_sink_pipes_1 : "Pipes." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_toilet_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_toilet_1 : "A squat toilet for the factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_bucket_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_bucket_1 : "A bucket for trash. I guess it's a bin." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_toilet_tank_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_toilet_tank_1 : "A squat toilet for the factory." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_stall_wall_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_stall_wall_1 : "A toilet stall wall." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/sprawl_factory_board.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = sprawl_factory_board : "In competition - a home for all!" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_window_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_window_1 : "A window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_window_guard_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_window_guard_1 : "A window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_sink_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_sink_1 : "Sink." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_sink_pipes_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_sink_pipes_1 : "Sink." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_lamp_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_lamp_1 : "A lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_lamp_1_off : "Lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_floodlight_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_floodlight_1 : "Flood light." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_floodlight_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_floodlight_1_off : "Floodlight." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_drain_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_drain_1 : "Drain." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_industrial_lamp_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_industrial_lamp_1 : "Cage lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_industrial_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_industrial_lamp_1_off : "Cage lamp." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_showerheads_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_showerheads_1 : "Showerheads." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_showerheads_destroyed.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_showerheads_destroyed : "Showerheads." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_showerheads_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_showerheads_2 : "Showerheads." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_showerheads_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_showerheads_3 : "Showerheads." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_pipes_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_pipes_1 : "Pipes." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_wall_radiator.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_wall_radiator : "Water heater." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_bucket_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_bucket_1 : "Bucket." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_pipes_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_pipes_2 : "Pipes." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_door_fake_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_door_fake_1 : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_door_fake_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_door_fake_2 : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_doorframe_fake_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_doorframe_fake_3 : "Doorframe." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_door_fake_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_door_fake_3 : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_door_fake_3_individual.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_door_fake_3_individual : "Fake door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_window_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_window_2 : "A window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_benches_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_benches_1 : "Benches." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/showers_laundry_cart_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = showers_laundry_cart_1 : "Laundry cart." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_washer_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_washer_1 : "Coin-operated laundry machine." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_washer_1_on.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_washer_1_on : "Coin-operated laundry machine." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_drain.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_drain : "Drain." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_washer_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_washer_2 : "Washing machine." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/street_window_10.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = street_window_10 : "A window for a street building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_1 : "A window for a panel building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_1_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_1_alt : "A window for a panel building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_2 : "A window for a panel building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_3.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_3 : "A window for a panel building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_2_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_2_alt : "A window for a panel building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_balcony_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_balcony_1 : "A balcony." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_balcony_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_balcony_1 : "A balcony." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_balcony_1_mirrored.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_balcony_1_mirrored : "A balcony." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_4.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_4 : "A window for a panel building." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_balcony_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_balcony_2 : "A balcony." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_entrance_bars_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_entrance_bars_1 : "Decorative bars for the entrance." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_bulb_light_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_bulb_light_off : "A light bulb." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_trashcan_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_trashcan_1 : "Decorative bars for the entrance." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_basement_door_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_basement_door_1 : "Basement door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_entrance_door_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_entrance_door_1 : "Entrance door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/foliage_tree_small_green_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = foliage_tree_small_green_1 : "A small tree." []
+
+@SolidClass color(204 204 204) = func_human_item_barrier : "func_human_item_barrier" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_garden_barrier_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_garden_barrier_1 : "Garden barrier." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_garden_barrier_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_garden_barrier_2 : "Garden barrier." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_bench_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_bench_1 : "Bench." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_basement_window_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_basement_window_1 : "Basement window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_3_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_3_guard : "A guard." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_1_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_1_guard : "A guard." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/foliage_tree_large_green_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = foliage_tree_large_green_2 : "A large tree." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_substation_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_substation_1 : "An electrical box." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_substation_doors.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_substation_doors : "Doors to the substation." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_playground_fence_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_playground_fence_1 : "Playground fence." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_fence_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_fence_1 : "Fence." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_garage_door_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_garage_door_1 : "A garage door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_window_4_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_window_4_guard : "A guard." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_entrance_bars_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_entrance_bars_2 : "Decorative bars for the entrance." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_entrance_pole_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_entrance_pole_1 : "Pole for the entrance." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_basement_window_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_basement_window_2 : "Basement window." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_garage_door_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_garage_door_2 : "A garage door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_fence_1_broken.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_fence_1_broken : "Fence." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_garage_door_2_open.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_garage_door_2_open : "A garage door." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_fence_gate_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_fence_gate_1 : "Fence gate." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_playground_fence_cheap_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_playground_fence_cheap_1 : "School fence. (Does not cast shadows!)" []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_school_window_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_school_window_1 : "Window for the school." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_playground_hoop_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_playground_hoop_1 : "Basketball hoop." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/district_playground_bench_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = district_playground_bench_1 : "Bench." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_large_5.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_large_5 : "A window for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_1 : "A window for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_gutter_17m_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_gutter_17m_alt : "A gutter." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_exterior_lamp_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_exterior_lamp_1 : "An exterior lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_exterior_lamp_1_off.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_exterior_lamp_1_off : "An exterior lamp." 
+[
+	lights_cast_shadows(choices) : "" : 1 = 
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_2.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_2 : "A window for the firm." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_exterior_fence_gate_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_exterior_fence_gate_1 : "An exterior fence." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_exterior_fence_new_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_exterior_fence_new_1 : "An exterior fence." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_ext_stairrailing_1_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_ext_stairrailing_1_alt : "An exterior stair railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_int_stairrailing_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_int_stairrailing_1 : "An interior stair railing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_5_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_5_guard : "A window barrier guard thing." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_doors_fake_1_alt.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_doors_fake_1_alt : "Fake doors." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_holder_paper_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_holder_paper_1 : "A holder for papers." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_office_chair_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_office_chair_1 : "An office swivel chair." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_notice_board_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_notice_board_1 : "An office notice board." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_frame_1.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_frame_1 : "A large frame for an entry way." []
+
+@PointClass color(204 204 204) model({"path": "map_prod/entities/props/firm_window_6_guard.glb", "scale": 64 }) size(0.0 0.0 0.0, 0.0 0.0 1.0) = firm_window_6_guard : "A window barrier guard thing." []

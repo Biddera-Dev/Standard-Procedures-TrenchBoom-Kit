@@ -1,0 +1,129 @@
+// Game: Standard Procedures
+// Format: Valve
+// entity 0
+{
+"mapversion" "220"
+"wad" ""
+"classname" "worldspawn"
+"_tb_mod" "map_prod"
+// brush 0: 16 x 16 m floor
+{
+( -512 -512 -16 ) ( -512 -511 -16 ) ( -512 -512 -15 ) dev/dev_tex1 [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -512 -512 -16 ) ( -512 -512 -15 ) ( -511 -512 -16 ) dev/dev_tex1 [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -512 -512 -16 ) ( -511 -512 -16 ) ( -512 -511 -16 ) special/nodraw [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 512 512 0 ) ( 512 513 0 ) ( 513 512 0 ) dev/dev_tex1 [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 512 512 0 ) ( 513 512 0 ) ( 512 512 1 ) dev/dev_tex1 [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 512 512 0 ) ( 512 512 1 ) ( 512 513 0 ) dev/dev_tex1 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+}
+// entity 1
+{
+"classname" "bandit_spawnpoint"
+"origin" "-384 -224 0"
+"angle" "0"
+}
+// entity 2
+{
+"classname" "bandit_spawnpoint"
+"origin" "-384 -160 0"
+"angle" "0"
+}
+// entity 3
+{
+"classname" "bandit_spawnpoint"
+"origin" "-384 -96 0"
+"angle" "0"
+}
+// entity 4
+{
+"classname" "bandit_spawnpoint"
+"origin" "-384 -32 0"
+"angle" "0"
+}
+// entity 5
+{
+"classname" "bandit_spawnpoint"
+"origin" "-384 32 0"
+"angle" "0"
+}
+// entity 6
+{
+"classname" "bandit_spawnpoint"
+"origin" "-384 96 0"
+"angle" "0"
+}
+// entity 7
+{
+"classname" "bandit_spawnpoint"
+"origin" "-384 160 0"
+"angle" "0"
+}
+// entity 8
+{
+"classname" "bandit_spawnpoint"
+"origin" "-384 224 0"
+"angle" "0"
+}
+// entity 9
+{
+"classname" "police_spawnpoint"
+"origin" "384 -224 0"
+"angle" "180"
+}
+// entity 10
+{
+"classname" "police_spawnpoint"
+"origin" "384 -160 0"
+"angle" "180"
+}
+// entity 11
+{
+"classname" "police_spawnpoint"
+"origin" "384 -96 0"
+"angle" "180"
+}
+// entity 12
+{
+"classname" "police_spawnpoint"
+"origin" "384 -32 0"
+"angle" "180"
+}
+// entity 13
+{
+"classname" "police_spawnpoint"
+"origin" "384 32 0"
+"angle" "180"
+}
+// entity 14
+{
+"classname" "police_spawnpoint"
+"origin" "384 96 0"
+"angle" "180"
+}
+// entity 15
+{
+"classname" "police_spawnpoint"
+"origin" "384 160 0"
+"angle" "180"
+}
+// entity 16
+{
+"classname" "police_spawnpoint"
+"origin" "384 224 0"
+"angle" "180"
+}
+// entity 17
+{
+"classname" "level_camera"
+"origin" "0 -640 512"
+"angles" "35 90 0"
+}
+// entity 18
+{
+"classname" "light"
+"origin" "0 0 192"
+"color" "255 242 208"
+"energy" "1.5"
+"distance" "8"
+"shadows" "0"
+}
