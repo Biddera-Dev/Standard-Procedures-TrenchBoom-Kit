@@ -43,23 +43,10 @@ the game.
 5. **Make a map:** *New map > Standard Procedures > Valve*.
 6. **Play it:** save it as `<game folder>\CustomMaps\my_map\my_map.map`, start the game and host a lobby.
 
-## Documentation
-
-| File | What it covers |
-|---|---|
-| [`MAPPING_GUIDE.md`](MAPPING_GUIDE.md) | Making `.map` maps: setup, units, every entity, `map.json`, game modes, testing |
-| [`PCK_MAP_GUIDE.md`](PCK_MAP_GUIDE.md) | Making `.pck` maps: TrenchBroom geometry finished and exported in Godot |
-| [`HOW_THE_KIT_WORKS.md`](HOW_THE_KIT_WORKS.md) | How the profile, entity files and the `.map` pipeline fit together |
-| [`CONVERSION_PROMPTS.md`](CONVERSION_PROMPTS.md) | AI-agent prompts for converting maps made for older loaders |
-
 ## Kit contents
 
 ```
 ├── README.md
-├── MAPPING_GUIDE.md
-├── PCK_MAP_GUIDE.md
-├── HOW_THE_KIT_WORKS.md
-├── CONVERSION_PROMPTS.md
 └── TrenchBroom/games/Standard Procedures/
     ├── GameConfig.cfg           the developers' TrenchBroom profile (+ CustomMapLoader.fgd)
     ├── StandardProcedures.fgd   the game's entity definitions
