@@ -1,10 +1,13 @@
 // Custom Map Loader entities for Standard Procedures.
-// Loaded alongside StandardProcedures.fgd (the game's own props and brush entities, unchanged).
+// Includes StandardProcedures.fgd (the game's own props and brush entities, unchanged), so
+// selecting this file in Map > Entity Definitions gives you both. TrenchBroom loads one .fgd per map.
 // Read by mods/CustomMapLoader/map_level_builder.gd when a .map map loads.
 // Names follow the game's own nodes and scenes (levels/level.tscn, levels/mechanics/*.tscn).
 // Scale: 64 units = 1 metre. A player is about 115 units tall.
 // Old SP Map Loader names (sp_bandit_spawn, ...) still work in maps, but use these.
 // Only the game's own resources are used. For custom content, export a .pck map instead.
+
+@include "StandardProcedures.fgd"
 
 // ------------------------------------------------------------------ base classes
 

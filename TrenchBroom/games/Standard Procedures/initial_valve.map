@@ -6,6 +6,7 @@
 "wad" ""
 "classname" "worldspawn"
 "_tb_mod" "map_prod"
+"_tb_def" "builtin:CustomMapLoader.fgd"
 // brush 0: 16 x 16 m floor
 {
 ( -512 -512 -16 ) ( -512 -511 -16 ) ( -512 -512 -15 ) dev/dev_tex1 [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
