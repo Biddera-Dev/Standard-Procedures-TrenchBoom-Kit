@@ -8,7 +8,7 @@ documentation. It contains **no game assets**. Textures and models come from you
 the game.
 
 ## Documentation 
- [Wiki](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki) contains info on creating maps for two different methods
+ [Wiki](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Introduction) contains info on creating maps for two different methods
 ## Features
 
 - **The developers' own TrenchBroom setup:** same game profile, textures, 448 props and brush entities.
