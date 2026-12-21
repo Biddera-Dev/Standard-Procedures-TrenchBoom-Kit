@@ -215,6 +215,19 @@
 	]
 ]
 
+// ------------------------------------------------------------------ doors (objects/props/*/interactable/*_door_1.tscn)
+
+@PointClass base(Facing) model({"path": "map_prod/entities/props/firm_doorframe_1.glb", "scale": 64 }) size(-4 -4 0, 4 4 8) color(180 140 90) = door : "A physics door with its frame, like the doors in Firm, Sprawl and Street: players push or pull it open, it can be shot apart, and it resets every round. Shown here as its frame (firm_doorframe_1). Put it on the floor in the middle of a doorway 64 units wide and 140 tall. Turn it 180 degrees to put the hinge on the other side. Doors swing both ways."
+[
+	door_type(choices) : "Door" : "firm_door_1" : "Which of the game's doors. They all use the same frame." =
+	[
+		"firm_door_1" : "firm_door_1"
+		"street_door_1" : "street_door_1"
+		"street_apartment_door_1" : "street_apartment_door_1"
+		"sprawl_door_1" : "sprawl_door_1"
+	]
+]
+
 // ------------------------------------------------------------------ brush entities
 
 @SolidClass color(204 204 204) = func_tdm_barrier : "A func_setup_barrier that only exists in Team Deathmatch. Use func_setup_barrier for every mode." []
