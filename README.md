@@ -8,7 +8,8 @@ documentation. It contains **no game assets**. Textures and models come from you
 the game.
 
 ## Documentation 
- [Wiki](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Introduction) contains info on creating maps for two different methods
+ [Wiki](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/Introduction) contains info on creating maps for two different methods.
+The [SP Map Tools](https://github.com/Biddera-Dev/Standard-Procedures-TrenchBoom-Kit/wiki/SP-Map-Tools) page covers the Godot plugin, with screenshots.
 ## Features
 
 - **The developers' own TrenchBroom setup:** same game profile, textures, 448 props and brush entities.
@@ -20,7 +21,13 @@ the game.
   - **`.map` maps:** TrenchBroom only. The loader builds them when the level loads, using only the
     game's own resources, so they look and play like the built-in maps.
   - **`.pck` maps:** draw the geometry in TrenchBroom, finish the level in Godot with anything you like
-    (your own models, textures, sounds, shaders, baked occlusion), and export it as a pack.
+    (your own models, textures, sounds, shaders, baked occlusion), and export it as a pack. The
+    **SP Map Tools** plugin makes the whole map folder from your `.map` and keeps the spawnpoints,
+    objectives and other kit entities in sync with it, in both directions. It can also check the map: can players
+    get everywhere, do the security cameras see them, and which team gets where first? When the map is done, it saves the 64 x 64 thumbnail from the 3D view
+    and exports the `.pck`.
+- **Map settings without writing JSON:** the same plugin has a form for a `.map` map's `map.json`, with six
+  ready-made lighting looks, extra lighting presets for the lobby and a preview in the 3D view.
 - **Multiplayer-safe:** the loader keeps every player's map list in sync and sends players who are
   missing a map back to the menu with an explanation instead of loading the wrong one.
 
@@ -30,7 +37,8 @@ the game.
 - [TrenchBroom](https://trenchbroom.github.io/) 2025.x or newer
 - [GDRE Tools](https://github.com/GDRETools/gdsdecomp) to decompile the game into a Godot project
   (made with v2.7.4)
-- For `.pck` maps only: the [Godot editor](https://godotengine.org/), the same version as the game
+- For `.pck` maps, and for the SP Map Tools plugin: the [Godot editor](https://godotengine.org/), the same
+  version as the game
 
 ## Quick start
 
@@ -45,15 +53,24 @@ the game.
 5. **Make a map:** *New map > Standard Procedures > Valve*.
 6. **Play it:** save it as `<game folder>\CustomMaps\my_map\my_map.map`, start the game and host a lobby.
 
+## Textured props (optional)
+
+Many props look untextured in TrenchBroom, because the game sets their materials in its scenes. The
+**SP Map Tools** plugin fixes that: install it in your decompiled project (see its
+[README](Godot/addons/sp_map_tools/README.md)), pick *Textured props Godot -> TrenchBroom...* in its **SP Map** dock, choose TrenchBroom's `games/Standard Procedures` folder and restart TrenchBroom.
+
 ## Kit contents
 
 ```
 ├── README.md
-└── TrenchBroom/games/Standard Procedures/
-    ├── GameConfig.cfg           the developers' TrenchBroom profile (+ CustomMapLoader.fgd)
-    ├── StandardProcedures.fgd   the game's entity definitions
-    ├── CustomMapLoader.fgd      spawnpoints, objectives, cameras, lights, sounds, object spawners
-    └── initial_valve.map        starter map
+├── TrenchBroom/games/Standard Procedures/
+│   ├── GameConfig.cfg           the developers' TrenchBroom profile (+ CustomMapLoader.fgd)
+│   ├── StandardProcedures.fgd   the game's entity definitions
+│   ├── CustomMapLoader.fgd      spawnpoints, objectives, cameras, lights, sounds, object spawners
+│   └── initial_valve.map        starter map
+└── Godot/addons/sp_map_tools/   Godot editor plugin for .pck maps: makes a map folder from a .map and
+                                 keeps its scene in sync, checks it, edits map.json, saves the
+                                 thumbnail and exports the .pck (see its README.md)
 ```
 
 ## Safety
