@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LevelReference" format=3]
+
+[ext_resource type="Script" path="res://levels/level_reference.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://addons/sp_map_tools/template/template.png" id="2_thumbnail"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Template"
+description = "Put your description here."
+level_path = ""
+thumbnail = ExtResource("2_thumbnail")

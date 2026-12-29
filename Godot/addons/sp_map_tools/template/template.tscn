@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level.tscn" id="1_level"]
+[ext_resource type="Script" path="res://addons/func_godot/src/map/func_godot_map.gd" id="2_map"]
+[ext_resource type="Resource" path="res://map_prod/StandardProcedures_settings.tres" id="3_settings"]
+[ext_resource type="Environment" path="res://addons/sp_map_tools/template/template_environment.tres" id="4_env"]
+
+[node name="template" instance=ExtResource("1_level")]
+
+[node name="FuncGodotMap" type="Node3D" parent="map"]
+script = ExtResource("2_map")
+map_settings = ExtResource("3_settings")
+
+[node name="environment" type="WorldEnvironment" parent="map"]
+environment = ExtResource("4_env")
+
+[node name="lights" type="Node3D" parent="map"]
+
+[node name="sun" type="DirectionalLight3D" parent="map/lights"]
+transform = Transform3D(0.866025, 0.321394, -0.383022, 0, 0.766044, 0.642788, 0.5, -0.556670, 0.663414, 0, 0, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
